@@ -3,33 +3,51 @@
 namespace App\Http\Controllers;
 
 use App\Models\News;
+use App\Models\Komentar;
 use Illuminate\Http\Request;
 
 class NewsController extends Controller
 {
-    // ini method controller untuk landing page news
+    // untuk halaman utama / daftar berita
     public function index()
     {
         $semua_berita = News::with('wartawan', 'komentar')
-        ->latest()
-        ->get();
+            ->latest()
+            ->get();
 
         return view('news.index', [
             'news_list' => $semua_berita
         ]);
     }
 
-    // ini method controller untuk menampilkan detail news
-    // $news akan otomatis diisi oleh Laravel berdasarkan id news yang diakses di route
-    // News $news artinya Laravel akan melakukan route model binding
+    // untuk halaman detail berita
     public function show(News $news)
     {
-        // load relasi wartawan dan komentar
         $news->load('wartawan', 'komentar');
 
-        // tampilkan view news.show dengan mengirim data news yang sudah di load relasinya
         return view('news.show', [
             'news' => $news
         ]);
     }
+
+    // 🔹 method baru untuk menambahkan komentar
+    public function addComment(Request $request, News $news)
+{
+    $request->validate([
+        'nama' => 'required|string|max:255',
+        'isi' => 'required|string',
+    ]);
+
+    $data = $request->all();
+
+    // Debug sementara, boleh dihapus setelah berhasil
+    // dd($data);
+
+    $news->komentar()->create([
+        'nama' => $data['nama'] ?? 'Anonim',
+        'isi' => $data['isi'],
+    ]);
+
+    return redirect()->back()->with('success', 'Komentar berhasil ditambahkan!');
+}
 }

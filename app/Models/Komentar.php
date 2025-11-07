@@ -8,10 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class Komentar extends Model
 {
     use HasFactory;
+
     protected $table = 'komentar';
 
-    protected $fillable = ['nama', 'isi', 'news_id'];
+    // Kolom yang boleh diisi (mass assignment)
+    protected $fillable = ['pengunjung', 'isi', 'news_id'];
 
+    // Relasi: satu komentar milik satu berita
     public function news()
     {
         return $this->belongsTo(News::class, 'news_id');
