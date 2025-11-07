@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 📰 Aplikasi Berita (News App)
 
 Aplikasi web sederhana untuk mengelola dan menampilkan berita yang dibuat menggunakan Laravel 12. Aplikasi ini dikembangkan untuk tujuan pembelajaran mahasiswa dalam memahami konsep MVC (Model-View-Controller), ORM (Object-Relational Mapping), dan routing di Laravel.
@@ -624,3 +625,6 @@ php artisan migrate:fresh --seed
 ## 📄 License
 
 Aplikasi ini dibuat untuk keperluan pembelajaran dan menggunakan framework Laravel yang berlisensi [MIT license](https://opensource.org/licenses/MIT).
+=======
+[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/e6hs0FKf)
+>>>>>>> c2882d959fe738e47eefcb87b0f7e88ae15020bc
